@@ -1,0 +1,115 @@
+﻿<Window x:Class="findPassport.SwitchFilePathWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:findPassport"
+        mc:Ignorable="d"
+        Title="Смена пути файла" Height="238" Width="352" Foreground="#FF2F6BFF" Icon="/смена пути.ico">
+    <Window.Background>
+        <ImageBrush ImageSource="/background — копия.png"/>
+    </Window.Background>
+    <Window.Resources>
+        <!-- Стиль кнопок в стиле Джексона Шторма -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#FF0A0F1D"/>
+            <Setter Property="Foreground" Value="#FF00CCFF"/>
+            <Setter Property="BorderBrush" Value="#FF0056FF"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="0,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF0056FF"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#FF00CCFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Стиль для TextBox -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#FF161A26"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF0056FF"/>
+            <Setter Property="CaretBrush" Value="#FF00CCFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- Основной контейнер с отступами от краев окна -->
+    <Grid Margin="20,15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- 0: Старый путь -->
+            <RowDefinition Height="Auto"/>
+            <!-- 1: Отступ + Заголовок нового пути -->
+            <RowDefinition Height="Auto"/>
+            <!-- 2: Поле ввода TextBox -->
+            <RowDefinition Height="Auto"/>
+            <!-- 3: Кнопка Подтвердить -->
+            <RowDefinition Height="Auto"/>
+            <!-- 4: Кнопка Отмена -->
+        </Grid.RowDefinitions>
+
+        <!-- Текст 1: Старый путь (сверху, синий) -->
+        <Label x:Name="labelOldPathFile" 
+               Content="СТАРЫЙ ПУТЬ: D:\Пароли и Почты.txt" 
+               Grid.Row="0"
+               HorizontalAlignment="Left" 
+               Foreground="#FF0056FF" 
+               FontWeight="Bold"
+               FontSize="12"
+               Padding="0,0,0,5"/>
+
+        <!-- Текст 2: Прилегающий к полю ввода (неоновый голубой) -->
+        <Label x:Name="lblNewPathTitle" 
+               Content="ВВЕДИТЕ НОВЫЙ ПУТЬ:" 
+               Grid.Row="1"
+               HorizontalAlignment="Left" 
+               Foreground="#FF00CCFF" 
+               FontWeight="Black"
+               FontSize="13"
+               Margin="0,10,0,0"
+               Padding="0,0,0,2"/>
+
+        <!-- Поле ввода нового пути -->
+        <TextBox x:Name="textboxinput"
+                 Grid.Row="2"
+                 Height="30"
+                 VerticalContentAlignment="Center"
+                 TextWrapping="Wrap"/>
+
+        <!-- Кнопка Подтвердить -->
+        <Button x:Name="btnSwitchFilePath" 
+                Content="ПОДТВЕРДИТЬ" 
+                Grid.Row="3" 
+                Width="200" Height="32"
+                HorizontalAlignment="Center" 
+                Margin="0,10,0,0"
+                Click="btnSwitchFilePath_Click"/>
+
+        <!-- Кнопка Отмена -->
+        <Button x:Name="btnExit" 
+                Content="ОТМЕНА" 
+                Grid.Row="4" 
+                Width="200" Height="32"
+                HorizontalAlignment="Center" 
+                Click="btnExit_Click"/>
+    </Grid>
+</Window>
